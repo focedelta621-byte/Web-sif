@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tugas Informatika - AHMAD IBNU FAUZAN</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #0b1120;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: min(1400px, 94%);
+            margin: auto;
+        }
+
+        .top-identity {
+            margin-top: 20px;
+            margin-bottom: 25px;
+            padding: 24px;
+            background: #172033;
+            border: 1px solid #334155;
+            border-left: 5px solid #38bdf8;
+            border-radius: 14px;
+        }
+
+        .top-identity h3 {
+            color: #38bdf8;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            margin-bottom: 17px;
+            text-transform: uppercase;
+        }
+
+        .identity-details {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .identity-item {
+            background: #0f172a;
+            border: 1px solid #26344a;
+            border-radius: 9px;
+            padding: 14px 16px;
+        }
+
+        .identity-item .label {
+            display: block;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .identity-item .value {
+            display: block;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        header {
+            background: #172033;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 45px 25px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        header h1 {
+            color: #38bdf8;
+            font-size: clamp(25px, 4vw, 42px);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: clamp(13px, 2vw, 16px);
+        }
+
+        .line {
+            width: 70px;
+            height: 3px;
+            background: #38bdf8;
+            border-radius: 10px;
+            margin: 18px auto 0;
+        }
+
+        section {
+            background: #172033;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        section h2 {
+            color: #38bdf8;
+            font-size: clamp(19px, 3vw, 25px);
+            padding-bottom: 13px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #0f172a;
+            border: 1px solid #26344a;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            min-width: 0;
+        }
+
+        .card:hover {
+            border-color: #38bdf8;
+        }
+
+        .card img {
+            width: 100%;
+            height: 190px;
+            display: block;
+            object-fit: cover;
+            background: #1e293b;
+        }
+
+        .card-content {
+            padding: 17px;
+        }
+
+        .card-title {
+            color: #38bdf8;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .card-text {
+            color: #cbd5e1;
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        .steps {
+            padding-left: 24px;
+        }
+
+        .steps li {
+            color: #cbd5e1;
+            margin-bottom: 18px;
+            padding-left: 5px;
+            font-size: 14px;
+        }
+
+        .steps strong {
+            color: #38bdf8;
+        }
+
+        code {
+            color: #7dd3fc;
+            background: #0b1120;
+            border: 1px solid #334155;
+            border-radius: 4px;
+            padding: 3px 7px;
+            font-family: Consolas, monospace;
+        }
+
+        .tips {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .tip {
+            background: #0f172a;
+            border: 1px solid #26344a;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .tip h3 {
+            color: #38bdf8;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .tip p {
+            color: #cbd5e1;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .conclusion {
+            background: #0f172a;
+            border-left: 4px solid #38bdf8;
+            border-radius: 8px;
+            padding: 20px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            padding: 20px 10px 30px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.86);
+            padding: 25px;
+            overflow-y: auto;
+        }
+
+        .modal-box {
+            width: min(700px, 100%);
+            margin: 30px auto;
+            background: #172033;
+            border: 1px solid #38bdf8;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-box img {
+            width: 100%;
+            height: min(430px, 55vh);
+            object-fit: cover;
+            display: block;
+            background: #0f172a;
+        }
+
+        .modal-content {
+            padding: 25px;
+        }
+
+        .modal-content h3 {
+            color: #38bdf8;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .modal-content p {
+            color: #cbd5e1;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .close {
+            position: absolute;
+            right: 14px;
+            top: 14px;
+            width: 38px;
+            height: 38px;
+            border: 1px solid #38bdf8;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.9);
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            line-height: 34px;
+        }
+
+        .close:hover {
+            background: #38bdf8;
+            color: #0b1120;
+        }
+
+        @media (max-width: 1100px) {
+            .grid-container {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .identity-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 800px) {
+            .container {
+                width: 94%;
+            }
+
+            section {
+                padding: 22px;
+            }
+
+            .grid-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+
+            .tips {
+                grid-template-columns: 1fr;
+            }
+
+            .card img {
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            body {
+                font-size: 14px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .top-identity {
+                padding: 18px;
+                margin-top: 12px;
+            }
+
+            .identity-details {
+                grid-template-columns: 1fr;
+                gap: 9px;
+            }
+
+            .identity-item {
+                padding: 12px;
+            }
+
+            header {
+                padding: 32px 17px;
+            }
+
+            header h1 {
+                font-size: 25px;
+            }
+
+            header p {
+                font-size: 13px;
+            }
+
+            section {
+                padding: 17px;
+                border-radius: 11px;
+            }
+
+            section h2 {
+                font-size: 19px;
+                margin-bottom: 18px;
+            }
+
+            .grid-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .card img {
+                height: 210px;
+            }
+
+            .card-content {
+                padding: 15px;
+            }
+
+            .card-title {
+                font-size: 16px;
+            }
+
+            .card-text {
+                font-size: 13px;
+            }
+
+            .steps {
+                padding-left: 20px;
+            }
+
+            .steps li {
+                font-size: 13px;
+                margin-bottom: 15px;
+            }
+
+            .modal {
+                padding: 12px;
+            }
+
+            .modal-box {
+                margin: 25px auto;
+                border-radius: 12px;
+            }
+
+            .modal-box img {
+                height: 240px;
+            }
+
+            .modal-content {
+                padding: 18px;
+            }
+
+            .modal-content h3 {
+                font-size: 19px;
+            }
+
+            .modal-content p {
+                font-size: 13px;
+            }
+
+            .close {
+                width: 34px;
+                height: 34px;
+                font-size: 21px;
+                line-height: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-identity">
+        <h3>Identitas Pembuat Tugas</h3>
+
+        <div class="identity-details">
+
+            <div class="identity-item">
+                <span class="label">Nama Lengkap</span>
+                <span class="value">AHMAD IBNU FAUZAN</span>
+            </div>
+
+            <div class="identity-item">
+                <span class="label">Kelas</span>
+                <span class="value">X TKJ 2</span>
+            </div>
+
+            <div class="identity-item">
+                <span class="label">No. Absen</span>
+                <span class="value">04</span>
+            </div>
+
+            <div class="identity-item">
+                <span class="label">Mata Pelajaran</span>
+                <span class="value">Informatika</span>
+            </div>
+
+        </div>
+    </div>
+
+    <header>
+        <h1>25 Komponen & Perakitan Komputer</h1>
+        <p>Media Pembelajaran Hardware Komputer dan Tata Cara Perakitan PC</p>
+        <div class="line"></div>
+    </header>
+
+    <section>
+
+        <h2>1. 25 Komponen Komputer dan Penjelasannya</h2>
+
+        <div class="grid-container">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1555617981-dac3880eac6e?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDEwNXx8fGVufDB8fHx8fA%3D%3D" alt="Processor CPU">
+                <div class="card-content">
+                    <div class="card-title">1. Processor (CPU)</div>
+                    <p class="card-text">Otak utama komputer yang mengolah semua instruksi program, perhitungan matematika, dan kontrol logika sistem.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1712701815718-29f5fe510c0e?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDU1fHx8fGVufDB8fHx8fA%3D%3D" alt="Motherboard">
+                <div class="card-content">
+                    <div class="card-title">2. Motherboard</div>
+                    <p class="card-text">Papan sirkuit utama tempat menghubungkan seluruh perangkat keras komputer agar dapat berkomunikasi.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1542978709-19c95dc3bc7e?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDI2fHx8fGVufDB8fHx8fA%3D%3D" alt="RAM Memory">
+                <div class="card-content">
+                    <div class="card-title">3. RAM (Memory)</div>
+                    <p class="card-text">Media penyimpanan data sementara berkecepatan tinggi yang digunakan CPU saat program sedang berjalan.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1669480380758-4b163a33f6f9?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDExMnx8fGVufDB8fHx8fA%3D%3D" alt="SSD Storage">
+                <div class="card-content">
+                    <div class="card-title">4. SSD (Solid State Drive)</div>
+                    <p class="card-text">Penyimpanan permanen berbasis flash memory dengan kecepatan baca dan tulis yang tinggi.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1531492746076-161ca9bcad58?w=500" alt="HDD Storage">
+                <div class="card-content">
+                    <div class="card-title">5. HDD (Harddisk Drive)</div>
+                    <p class="card-text">Media penyimpanan sekunder berkapasitas besar menggunakan piringan magnetik untuk menyimpan file.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1729007862615-5b3b73c9826c?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDEyNnx8fGVufDB8fHx8fA%3D%3D" alt="Power Supply">
+                <div class="card-content">
+                    <div class="card-title">6. Power Supply (PSU)</div>
+                    <p class="card-text">Mengubah arus listrik AC menjadi arus DC untuk menyuplai daya ke komponen PC.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDEwMHx8fGVufDB8fHx8fA%3D%3D" alt="VGA Card GPU">
+                <div class="card-content">
+                    <div class="card-title">7. Kartu Grafis (GPU / VGA)</div>
+                    <p class="card-text">Perangkat keras yang mengolah dan merender data grafis visual, video, serta tampilan 3D.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1628009151393-a6fa59844e67?q=80&w=750&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDMwfHx8fGVufDB8fHx8fA%3D%3D" alt="CPU Air Cooler">
+                <div class="card-content">
+                    <div class="card-title">8. CPU Air Cooler</div>
+                    <p class="card-text">Pendingin berbahan heatsink dan kipas yang menyerap serta membuang panas dari CPU.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1754928864101-de34da92767d?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDUwfHx8fGVufDB8fHx8fA%3D%3D" alt="Liquid Cooler">
+                <div class="card-content">
+                    <div class="card-title">9. Liquid Cooler (AIO)</div>
+                    <p class="card-text">Sistem pendingin berbasis cairan yang mengalirkan panas CPU menuju radiator untuk didinginkan.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://plus.unsplash.com/premium_photo-1671439543718-9e4d009827e8?q=80&w=913&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDEyM3x8fGVufDB8fHx8fA%3D%3D" alt="Casing PC">
+                <div class="card-content">
+                    <div class="card-title">10. Casing PC</div>
+                    <p class="card-text">Wadah untuk memasang dan melindungi seluruh komponen internal PC.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500" alt="Monitor">
+                <div class="card-content">
+                    <div class="card-title">11. Monitor</div>
+                    <p class="card-text">Perangkat output visual untuk menampilkan sistem operasi dan hasil proses komputer.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500" alt="Keyboard">
+                <div class="card-content">
+                    <div class="card-title">12. Keyboard</div>
+                    <p class="card-text">Perangkat input untuk memasukkan huruf, angka, simbol, dan perintah.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=500" alt="Mouse">
+                <div class="card-content">
+                    <div class="card-title">13. Mouse</div>
+                    <p class="card-text">Perangkat penunjuk untuk menggerakkan kursor dan memilih item pada layar.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPJp4qqIJW1Htm1h6oJQ9YCr91tsZEgVrsedM-rq_iag&s=10" alt="Case Fan">
+                <div class="card-content">
+                    <div class="card-title">14. Kipas Casing</div>
+                    <p class="card-text">Menjaga sirkulasi udara di dalam casing dengan menarik udara dingin dan membuang udara panas.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://xoticpc.com/cdn/shop/articles/XPCBLOG12032024_21bf91c2-8318-4975-aab6-d17ea4b027d2.png?v=1769613885" alt="Thermal Paste">
+                <div class="card-content">
+                    <div class="card-title">15. Thermal Paste</div>
+                    <p class="card-text">Gel penghantar panas yang digunakan di antara processor dan heatsink.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=500" alt="LAN Card">
+                <div class="card-content">
+                    <div class="card-title">16. LAN Card (NIC)</div>
+                    <p class="card-text">Adapter jaringan yang menghubungkan komputer ke jaringan lokal melalui kabel Ethernet.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=500" alt="WiFi Card">
+                <div class="card-content">
+                    <div class="card-title">17. Wi-Fi Card PCIe</div>
+                    <p class="card-text">Modul jaringan nirkabel yang digunakan untuk menangkap sinyal Wi-Fi.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1690215663870-8c1149fa5e6a?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDEzMnx8fGVufDB8fHx8fA%3D%3D" alt="Sound Card">
+                <div class="card-content">
+                    <div class="card-title">18. Sound Card</div>
+                    <p class="card-text">Perangkat pengolah sinyal audio untuk menghasilkan suara melalui speaker atau headset.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1531492746076-161ca9bcad58?w=500" alt="Optical Drive">
+                <div class="card-content">
+                    <div class="card-title">19. Optical Drive</div>
+                    <p class="card-text">Perangkat untuk membaca atau menulis media CD dan DVD.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS43vg5PEw8Pz7YyLOmeOoaqneeMu2BmNhdpvVtVUUaBw&s=10" alt="Speaker">
+                <div class="card-content">
+                    <div class="card-title">20. Speaker Komputer</div>
+                    <p class="card-text">Perangkat output audio yang mengubah sinyal listrik menjadi suara.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1614588876378-b2ffa4520c22?q=80&w=860&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDEwMXx8fGVufDB8fHx8fA%3D%3D" alt="Webcam">
+                <div class="card-content">
+                    <div class="card-title">21. Webcam</div>
+                    <p class="card-text">Kamera digital untuk mengambil gambar atau video melalui komputer.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIylNMeGkKwWXzEPZ8tN2DwsEVoo5ps1Rv_VEspGvb4NyCQ3k6hWPfY0w&s=10" alt="Flashdisk">
+                <div class="card-content">
+                    <div class="card-title">22. Flashdisk</div>
+                    <p class="card-text">Media penyimpanan portabel untuk memindahkan file antar perangkat.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQe5ho3i74jEiwR4hdDOvCTHTtbw-qLQM3O1ojuk6sfhw&s=10" alt="Baterai CMOS">
+                <div class="card-content">
+                    <div class="card-title">23. Baterai CMOS</div>
+                    <p class="card-text">Baterai kecil pada motherboard yang membantu menjaga pengaturan waktu dan BIOS.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/106/MTA-156819903/brd-03409_kabel-ties-3-6mm-cable-ties-15cm-hitam-meval_full01-04ad0540.jpg" alt="Zip Ties">
+                <div class="card-content">
+                    <div class="card-title">24. Zip Ties</div>
+                    <p class="card-text">Alat untuk mengelompokkan dan merapikan kabel di dalam casing PC.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-uxrGkY6pBzjMX7AF1D9pU5vNipkF_QN-lTJdvJI92w&s=10" alt="UPS">
+                <div class="card-content">
+                    <div class="card-title">25. UPS</div>
+                    <p class="card-text">Perangkat yang menyediakan listrik sementara saat terjadi pemadaman listrik.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+
+        <h2>2. Langkah-Langkah Perakitan PC</h2>
+
+        <ol class="steps">
+
+            <li>
+                <strong>Persiapan Tempat dan Alat:</strong>
+                Siapkan obeng kembang, pasta termal, gelang antistatis,
+                dan tempat kerja yang bersih serta terang.
+            </li>
+
+            <li>
+                <strong>Pemasangan CPU:</strong>
+                Buka pengunci socket CPU. Posisikan processor sesuai
+                tanda segitiga kemudian kunci kembali.
+            </li>
+
+            <li>
+                <strong>Pemasangan RAM:</strong>
+                Buka klip slot RAM, sesuaikan takikan RAM dengan slot,
+                kemudian tekan sampai terpasang dengan benar.
+            </li>
+
+            <li>
+                <strong>Pemasangan CPU Cooler:</strong>
+                Berikan thermal paste secukupnya dan pasang cooler.
+                Hubungkan kabel ke <code>CPU_FAN</code>.
+            </li>
+
+            <li>
+                <strong>Pemasangan Power Supply:</strong>
+                Pasang PSU pada tempat yang sudah disediakan
+                kemudian kencangkan dengan baut.
+            </li>
+
+            <li>
+                <strong>Pemasangan Motherboard:</strong>
+                Letakkan motherboard pada standoff dan kencangkan
+                baut dengan benar.
+            </li>
+
+            <li>
+                <strong>Pemasangan SSD atau HDD:</strong>
+                Pasang SSD NVMe pada slot M.2 atau pasang HDD/SSD
+                SATA pada tempat penyimpanan casing.
+            </li>
+
+            <li>
+                <strong>Pengabelan:</strong>
+                Hubungkan kabel 24-pin ATX, kabel CPU 8-pin,
+                SATA power, dan kabel panel depan.
+            </li>
+
+            <li>
+                <strong>Pemasangan GPU:</strong>
+                Pasang GPU pada slot PCIe x16 dan kencangkan
+                bracket serta kabel daya jika diperlukan.
+            </li>
+
+            <li>
+                <strong>Manajemen Kabel:</strong>
+                Rapikan kabel menggunakan zip ties agar bagian
+                dalam casing terlihat rapi.
+            </li>
+
+            <li>
+                <strong>Pemeriksaan Akhir:</strong>
+                Periksa kembali semua komponen dan kabel sebelum
+                komputer dinyalakan.
+            </li>
+
+            <li>
+                <strong>POST Test:</strong>
+                Hubungkan monitor, keyboard, dan sumber listrik.
+                Nyalakan komputer dan periksa apakah POST berjalan.
+            </li>
+
+        </ol>
+
+    </section>
+
+    <section>
+
+        <h2>3. Tips Saat Merakit Komputer</h2>
+
+        <div class="tips">
+
+            <div class="tip">
+                <h3>01. Matikan Listrik</h3>
+                <p>
+                    Pastikan komputer tidak terhubung listrik
+                    ketika memasang atau melepas komponen.
+                </p>
+            </div>
+
+            <div class="tip">
+                <h3>02. Pegang Komponen dengan Benar</h3>
+                <p>
+                    Hindari menyentuh pin atau bagian konektor
+                    komponen secara langsung.
+                </p>
+            </div>
+
+            <div class="tip">
+                <h3>03. Periksa Kabel</h3>
+                <p>
+                    Pastikan semua kabel terhubung pada konektor
+                    yang sesuai sebelum menyalakan komputer.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2>4. Kesimpulan</h2>
+
+        <div class="conclusion">
+
+            Komputer terdiri dari berbagai komponen yang mempunyai
+            fungsi masing-masing. Semua komponen tersebut bekerja
+            sama agar komputer dapat digunakan dengan baik.
+            Dalam proses perakitan diperlukan ketelitian dan
+            kehati-hatian agar setiap komponen terpasang dengan benar.
+
+        </div>
+
+    </section>
+
+    <footer>
+        Tugas Informatika &copy; 2026
+        <br>
+        AHMAD IBNU FAUZAN - X TKJ 2
+    </footer>
+
+</div>
+
+<div class="modal" id="imageModal">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="tutupModal()">×</button>
+
+        <img id="modalImage" src="" alt="">
+
+        <div class="modal-content">
+            <h3 id="modalTitle"></h3>
+            <p id="modalDescription"></p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    const cards = document.querySelectorAll(".card");
+    const modal = document.getElementById("imageModal");
+    const modalImage = document.getElementById("modalImage");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDescription = document.getElementById("modalDescription");
+
+    cards.forEach(function(card) {
+
+        card.addEventListener("click", function() {
+
+            const image = card.querySelector("img");
+            const title = card.querySelector(".card-title");
+            const description = card.querySelector(".card-text");
+
+            modalImage.src = image.src;
+            modalImage.alt = image.alt;
+            modalTitle.textContent = title.textContent;
+            modalDescription.textContent = description.textContent;
+
+            modal.style.display = "block";
+            document.body.style.overflow = "hidden";
+
+        });
+
+    });
+
+    function tutupModal() {
+
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
+
+    }
+
+    modal.addEventListener("click", function(event) {
+
+        if (event.target === modal) {
+            tutupModal();
+        }
+
+    });
+
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+            tutupModal();
+        }
+
+    });
+</script>
+
+</body>
+</html>
